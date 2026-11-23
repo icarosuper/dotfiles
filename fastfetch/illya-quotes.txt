@@ -1,0 +1,56 @@
+# uma frase por linha:  humor | japonês | tradução
+# humores: fofa | sinistra | melancolica  (o sprite sorteado decide o humor, ver illya-moods.txt)
+# limite pra caber ao lado da imagem: ~26 caracteres japoneses / ~55 na tradução
+# fontes (trechos literais): animemanga33.com/archives/93721 (anime 2006),
+#   animemanga33.com/archives/24849 (Heaven's Feel), taokasu.com/fate-meigen,
+#   renote.net/articles/30126 e /31582, u-anime.net, moegirl, ciatr (tweet oficial)
+
+# --- fofa ---
+fofa|こんばんはお兄ちゃん。わたしはイリヤ。|boa noite, onii-chan. eu sou a illya.
+fofa|はじめまして凛、私はイリヤ|prazer, rin. eu sou a illya.
+fofa|やっちゃえ、バーサーカー！|acaba com ele, berserker!
+fofa|バーサーカーは強いね。だから、わたしは安心だよ。|o berserker é forte. por isso eu fico tranquila.
+fofa|バーサーカーは誰にも負けない|o berserker não perde pra ninguém.
+fofa|私、冷たいのよりあったかい方が好きだもん|eu prefiro o quentinho ao gelado.
+fofa|だけど雪は大好きだよ|mas eu adoro a neve.
+fofa|案外かわいいとこあるのね、凛|você até que tem seu lado fofo, rin.
+fofa|怒らないよ。私は士郎の味方だもん|não vou ficar brava. eu tô do seu lado, shirou.
+fofa|シロウが何したってシロウの味方をしてあげるの|faça o que fizer, eu fico do seu lado, shirou.
+fofa|力を貸してくれる？シロウ|me empresta sua força, shirou?
+fofa|行ってらっしゃい、士郎|vai lá, shirou.
+fofa|奇跡を見せてあげる。今度のはすごいんだよ|vou te mostrar um milagre. esse é incrível.
+fofa|なんていったって、本当の魔法なんだから|afinal, é magia de verdade.
+
+# --- sinistra ---
+sinistra|早く呼び出さないと死んじゃうよ、お兄ちゃん|se não invocar logo, você vai morrer, onii-chan.
+sinistra|どうせここで死んじゃうんだし|vocês vão morrer aqui de qualquer jeito.
+sinistra|じゃあ、殺すね。やっちゃえ、バーサーカー|então, vou te matar. acaba com ele, berserker.
+sinistra|みんな殺しちゃえ！バーサーカー！|mata todo mundo, berserker!
+sinistra|私のバーサーカーはね、ギリシャ最強の英雄なんだから|meu berserker é o herói mais forte da grécia.
+sinistra|12回殺されなくちゃ死ねない体なんだから|ele precisa ser morto 12 vezes pra morrer.
+sinistra|ずっとバーサーカーだけなんだから|o meu servant vai ser sempre só o berserker.
+sinistra|私に敵なんかいないもん|eu não tenho inimigos.
+sinistra|今の士郎は籠の中の小鳥なのよ|agora você é um passarinho na gaiola, shirou.
+sinistra|10年も待ったんだもの|afinal, eu esperei dez anos.
+sinistra|私のものにならないなら、士郎なんていらないもの|se você não for meu, shirou, eu não te quero.
+sinistra|そもそもシロウはわたしのなんだから|pra começar, o shirou é meu.
+sinistra|本気で殺してあげる|agora eu vou te matar de verdade.
+sinistra|油断なく・ためらいなく、殺される前に殺しなさい！|sem descuido, sem hesitar: mate antes de morrer!
+sinistra|うんうん、良きかな良きかな。―――殺すわ|uhum, que bom, que bom. ——vou matar vocês.
+sinistra|士郎が弱っちいくせに飛び出してくるからじゃない|foi você que se jogou na frente, fraco do jeito que é.
+
+# --- melancolica ---
+melancolica|だから、もう逃げてよ、バーサーカー|então foge, berserker.
+melancolica|慣れてるけど、寒いのは嫌いなの|tô acostumada, mas odeio o frio.
+melancolica|私の髪は白くて雪みたいだって…父様が言ってたから|o papai dizia que meu cabelo era branco feito neve.
+melancolica|わたし、フクシュウに来たのに。|e eu que vim aqui pra me vingar...
+melancolica|好きな子のことを守るのは当たり前でしょ。|proteger quem a gente gosta é o óbvio, né?
+melancolica|私はお姉ちゃんだもん。なら、弟を守らなくっちゃ|sou a irmã mais velha. tenho que proteger o caçula.
+melancolica|ううん、シロウは死なないよ|não, você não vai morrer, shirou.
+melancolica|夜明けまでに桜を連れて帰ってきてね|traz a sakura de volta antes do amanhecer.
+melancolica|どんな姿になっても、生きていたい？|não importa a forma, você ainda quer viver?
+melancolica|シロウにこれからを生きていてほしかったから|porque eu queria que você seguisse vivendo, shirou.
+melancolica|ぜんぶを選ぶことはできない|não dá pra escolher tudo.
+melancolica|わたしは長生きできないし|eu não vou viver muito.
+melancolica|シロウと兄妹で、本当に良かった|que bom que a gente foi irmão, shirou.
+melancolica|じゃあね。今まで楽しかったよ。お兄ちゃん|tchau. foi divertido até aqui, onii-chan.

@@ -1,0 +1,20 @@
+{
+  "logo": { "type": "kitty-direct", "padding": { "top": 0, "left": 2, "right": 3 } },
+  "display": { "separator": "  ", "color": { "keys": "38;2;180;120;230", "output": "38;2;235;225;240" } },
+  "modules": [
+    "break", "break",
+    { "type": "custom", "format": "{#1;38;2;220;70;95}サーヴァント・ステータス" },
+    { "type": "custom", "format": "{#38;2;140;130;150}────────────────────────────────────────" },
+    { "type": "command", "key": "クラス  ", "text": "echo キャスター" , "format": "{#1;38;2;235;225;240}{}" },
+    { "type": "command", "key": "真名    ", "text": "hostname", "format": "{#1;38;2;235;225;240}{}" },
+    { "type": "command", "key": "マスター", "text": "echo $USER", "format": "{#1;38;2;235;225;240}{}" },
+    { "type": "custom", "format": "{#38;2;140;130;150}────────────────────────────────────────" },
+    { "type": "command", "key": "筋力 {#0;38;2;150;140;160}força     ", "text": "/home/icaro/.config/fastfetch/ideias/servant-stat.sh str" },
+    { "type": "command", "key": "耐久 {#0;38;2;150;140;160}resist.   ", "text": "/home/icaro/.config/fastfetch/ideias/servant-stat.sh end" },
+    { "type": "command", "key": "敏捷 {#0;38;2;150;140;160}agilidade ", "text": "/home/icaro/.config/fastfetch/ideias/servant-stat.sh agi" },
+    { "type": "command", "key": "魔力 {#0;38;2;150;140;160}mana      ", "text": "/home/icaro/.config/fastfetch/ideias/servant-stat.sh mag" },
+    { "type": "command", "key": "幸運 {#0;38;2;150;140;160}sorte     ", "text": "/home/icaro/.config/fastfetch/ideias/servant-stat.sh luk" },
+    { "type": "command", "key": "宝具 {#0;38;2;150;140;160}nobre     ", "text": "/home/icaro/.config/fastfetch/ideias/servant-stat.sh np" },
+    "break"
+  ]
+}
