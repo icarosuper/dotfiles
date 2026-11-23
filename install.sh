@@ -1,47 +1,17 @@
 #!/usr/bin/env bash
+# Uso:
+#   ./install.sh niri   setup atual: niri + DankMaterialShell, kitty, fish, fastfetch da Illya
+#   ./install.sh hypr   setup antigo (legado): Hyprland + waybar, fish, fastfetch da Illya
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+MODE="${1:-}"
 
 msg() { printf '\033[1;34m::\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
 
-# 1. Dependências
-msg "Instalando pacotes (requer sudo)"
-sudo pacman -S --needed --noconfirm \
-    hyprland waybar \
-    meson ninja cmake pkgconf git
-
-# 2. Corrigir dono de /var/cache/hyprpm (hyprpm grava lá)
-if [[ -d /var/cache/hyprpm && "$(stat -c %U /var/cache/hyprpm)" != "$USER" ]]; then
-    msg "Ajustando dono de /var/cache/hyprpm para $USER"
-    sudo chown -R "$USER:$USER" /var/cache/hyprpm
-fi
-
-# 3. Plugin split-monitor-workspaces
-PLUGIN_URL="https://github.com/zjeffer/split-monitor-workspaces"
-PLUGIN_NAME="split-monitor-workspaces"
-
-if ! hyprpm list 2>/dev/null | grep -q "$PLUGIN_NAME"; then
-    msg "Adicionando plugin $PLUGIN_NAME"
-    hyprpm update -v || true
-    hyprpm add "$PLUGIN_URL"
-fi
-
-msg "Habilitando plugin"
-hyprpm enable "$PLUGIN_NAME" || true
-
-# Fallback: hyprpm às vezes falha ao copiar .so entre filesystems
-PLUGIN_DIR="/var/cache/hyprpm/$USER/$PLUGIN_NAME"
-SO="$PLUGIN_DIR/$PLUGIN_NAME.so"
-BUILD_SO="/run/user/$(id -u)/hyprpm/$USER/build/lib${PLUGIN_NAME}.so"
-if [[ ! -f "$SO" && -f "$BUILD_SO" ]]; then
-    warn "hyprpm não instalou o .so; copiando manualmente"
-    cp "$BUILD_SO" "$SO"
-fi
-
-# 4. Symlinks (arquivo a arquivo, preserva configs não versionadas)
+# Symlinks (arquivo a arquivo, preserva configs não versionadas)
 link() {
     local src="$1" dst="$2"
     mkdir -p "$(dirname "$dst")"
@@ -53,17 +23,111 @@ link() {
     msg "link: $dst -> $src"
 }
 
-# hypr
-for f in hyprland.conf hyprsunset.conf keybindings.conf windowrules.conf workspaces.conf; do
-    [[ -f "$REPO/hypr/$f" ]] && link "$REPO/hypr/$f" "$CONFIG/hypr/$f"
-done
-[[ -d "$REPO/hypr/scripts" ]] && link "$REPO/hypr/scripts" "$CONFIG/hypr/scripts"
+install_niri() {
+    msg "Instalando pacotes do niri (requer sudo)"
+    sudo pacman -S --needed --noconfirm niri kitty jq python-pillow
+    command -v dms >/dev/null || warn "DankMaterialShell (dms) não encontrado: instale pelo AUR/CachyOS antes de usar os binds do niri"
 
-# waybar
-[[ -f "$REPO/waybar/config.jsonc" ]] && link "$REPO/waybar/config.jsonc" "$CONFIG/waybar/config.jsonc"
-[[ -d "$REPO/waybar/layouts" ]] && link "$REPO/waybar/layouts" "$CONFIG/waybar/layouts"
+    # niri: os arquivos de dms/ são (re)gerados pelo DankMaterialShell; com a pasta
+    # linkada, o que o DMS escrever já cai no repo
+    link "$REPO/niri/config.kdl" "$CONFIG/niri/config.kdl"
+    link "$REPO/niri/dms" "$CONFIG/niri/dms"
+    # os binds Mod+Return / Mod+T apontam para este script (caminho fixo no repo)
+    chmod +x "$REPO/hypr/scripts/smart-terminal-niri.sh"
 
-# fish
-[[ -d "$REPO/fish/functions" ]] && link "$REPO/fish/functions" "$CONFIG/fish/functions"
+    # kitty (dank-*.conf também são gerados pelo DMS a partir do wallpaper)
+    for f in kitty.conf dank-tabs.conf dank-theme.conf; do
+        link "$REPO/kitty/$f" "$CONFIG/kitty/$f"
+    done
+    link "$REPO/kitty/broba" "$CONFIG/kitty/broba"
+    [[ -d "$REPO/kitty/broba/quadros" ]] || warn "quadros da Broba não versionados: rode 'python3 $REPO/kitty/broba/gerar_quadros.py' se for ativá-la no kitty.conf"
+}
 
-msg "Feito. Reinicie Hyprland (ou rode: hyprpm reload -n) e waybar."
+install_hypr() {
+    msg "Instalando pacotes do Hyprland (requer sudo)"
+    sudo pacman -S --needed --noconfirm \
+        hyprland waybar \
+        meson ninja cmake pkgconf git
+
+    # Corrigir dono de /var/cache/hyprpm (hyprpm grava lá)
+    if [[ -d /var/cache/hyprpm && "$(stat -c %U /var/cache/hyprpm)" != "$USER" ]]; then
+        msg "Ajustando dono de /var/cache/hyprpm para $USER"
+        sudo chown -R "$USER:$USER" /var/cache/hyprpm
+    fi
+
+    # Plugin split-monitor-workspaces
+    local PLUGIN_URL="https://github.com/zjeffer/split-monitor-workspaces"
+    local PLUGIN_NAME="split-monitor-workspaces"
+
+    if ! hyprpm list 2>/dev/null | grep -q "$PLUGIN_NAME"; then
+        msg "Adicionando plugin $PLUGIN_NAME"
+        hyprpm update -v || true
+        hyprpm add "$PLUGIN_URL"
+    fi
+
+    msg "Habilitando plugin"
+    hyprpm enable "$PLUGIN_NAME" || true
+
+    # Fallback: hyprpm às vezes falha ao copiar .so entre filesystems
+    local PLUGIN_DIR="/var/cache/hyprpm/$USER/$PLUGIN_NAME"
+    local SO="$PLUGIN_DIR/$PLUGIN_NAME.so"
+    local BUILD_SO="/run/user/$(id -u)/hyprpm/$USER/build/lib${PLUGIN_NAME}.so"
+    if [[ ! -f "$SO" && -f "$BUILD_SO" ]]; then
+        warn "hyprpm não instalou o .so; copiando manualmente"
+        cp "$BUILD_SO" "$SO"
+    fi
+
+    # hypr
+    for f in hyprland.conf hyprsunset.conf keybindings.conf windowrules.conf workspaces.conf; do
+        [[ -f "$REPO/hypr/$f" ]] && link "$REPO/hypr/$f" "$CONFIG/hypr/$f"
+    done
+    [[ -d "$REPO/hypr/scripts" ]] && link "$REPO/hypr/scripts" "$CONFIG/hypr/scripts"
+
+    # waybar
+    [[ -f "$REPO/waybar/config.jsonc" ]] && link "$REPO/waybar/config.jsonc" "$CONFIG/waybar/config.jsonc"
+    [[ -d "$REPO/waybar/layouts" ]] && link "$REPO/waybar/layouts" "$CONFIG/waybar/layouts"
+}
+
+install_fish() {
+    # arquivo a arquivo: atalhos pessoais que não vão pro repo (ver CLAUDE.md)
+    # continuam existindo só na máquina, sem serem apagados por um link da pasta inteira
+    local f
+    for f in "$REPO"/fish/functions/*.fish; do
+        link "$f" "$CONFIG/fish/functions/$(basename "$f")"
+    done
+    for f in "$REPO"/fish/completions/*.fish; do
+        link "$f" "$CONFIG/fish/completions/$(basename "$f")"
+    done
+}
+
+install_fastfetch() {
+    # fastfetch da Illya (ver fastfetch/README.md)
+    msg "Instalando dependências do illyafetch"
+    sudo pacman -S --needed --noconfirm fastfetch imagemagick pacman-contrib noto-fonts-cjk
+    for f in config.jsonc illya-quotes.txt illya-moods.txt illya-updates.sh; do
+        [[ -f "$REPO/fastfetch/$f" ]] && link "$REPO/fastfetch/$f" "$CONFIG/fastfetch/$f"
+    done
+    [[ -d "$REPO/fastfetch/ideias" ]] && link "$REPO/fastfetch/ideias" "$CONFIG/fastfetch/ideias"
+    # o greeting precisa ficar no config.fish (o cachyos-config.fish define o dele lá)
+    if [[ -f "$CONFIG/fish/config.fish" ]] && ! grep -q 'illyafetch' "$CONFIG/fish/config.fish"; then
+        printf '\n# fastfetch da Illya (sprite + frase aleatórios)\nfunction fish_greeting\n    illyafetch\nend\n' >> "$CONFIG/fish/config.fish"
+        msg "fish_greeting -> illyafetch adicionado ao config.fish"
+    fi
+    [[ -d "$HOME/Docs/Media/Illyasviel von Einzbern" ]] || warn "sprites da Illya não encontrados em ~/Docs/Media/Illyasviel von Einzbern (não são versionados)"
+}
+
+case "$MODE" in
+    niri) install_niri ;;
+    hypr) install_hypr ;;
+    *)
+        warn "escolha o setup: ./install.sh niri  (atual)  ou  ./install.sh hypr  (legado)"
+        exit 1
+        ;;
+esac
+install_fish
+install_fastfetch
+
+case "$MODE" in
+    niri) msg "Feito. O niri recarrega a config sozinho; abra um kitty novo." ;;
+    hypr) msg "Feito. Reinicie Hyprland (ou rode: hyprpm reload -n) e waybar." ;;
+esac
