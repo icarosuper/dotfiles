@@ -1,0 +1,20 @@
+kitty/broba/quadros/
+
+# Atalhos pessoais que NÃO vão pro repo (público). Motivos em CLAUDE.md.
+# Se copiar ~/.config/fish/functions inteiro pra cá, estes ficam de fora sozinhos.
+# (atalhos de repos privados ficam em .git/info/exclude, que não é publicado)
+# ssh (configurado à parte em cada máquina)
+fish/functions/midori.fish
+fish/functions/yuzu.fish
+fish/functions/rasp.fish
+# switch
+fish/functions/boot-switch.fish
+# caminhos de pastas da máquina
+fish/functions/aad.fish
+fish/functions/jp.fish
+fish/functions/proj.fish
+fish/functions/trab.fish
+fish/functions/vidro.fish
+fish/functions/snakeBite.fish
+# credenciais (senha da câmera)
+fish/functions/camera.fish

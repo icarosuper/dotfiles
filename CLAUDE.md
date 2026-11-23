@@ -1,0 +1,35 @@
+# Regras do repo de dotfiles
+
+Este repo é **público** (github.com/icarosuper/dotfiles). Tudo que entra aqui fica visível,
+e o histórico do git guarda até o que for removido depois.
+
+## Nunca versionar
+
+Ao sincronizar a config da máquina com o repo (ex.: copiar `~/.config/fish/functions`),
+**não** traga de volta estes tipos de atalho. Os que já existem estão listados no `.gitignore`.
+
+| Tipo | Por quê | Exemplos (já removidos) |
+|---|---|---|
+| Atalhos de **repos/trabalho privados** (cd, contas do `gh`, configs do Claude por projeto…) | privacidade: expõem nomes de projetos e contas de trabalho | — (**não citar os nomes**, nem aqui) |
+| Atalhos de **ssh** | o ssh precisa ser configurado à parte em cada máquina nova; expõem hosts | `midori`, `yuzu`, `rasp` |
+| Coisas do **Switch** | não fazem sentido num repo público | `boot-switch` |
+| **Caminhos de pastas** da máquina (`cd …`, apps em caminhos fixos) | só valem nesta máquina; expõem a estrutura de pastas pessoal | `aad`, `jp`, `proj`, `trab`, `vidro`, `snakeBite` |
+| **Credenciais** (senhas, tokens, chaves, IPs com usuário:senha) | segurança | `camera` (tinha a senha RTSP da câmera) |
+
+Regras práticas:
+
+- **Repos e trabalhos privados: nunca criar atalho no repo e nunca mencionar o nome** deles em
+  nenhum arquivo versionado (inclusive `.gitignore`, READMEs e este arquivo) nem em mensagens de commit.
+  Pra ignorar um atalho desses, use `.git/info/exclude` (funciona como `.gitignore`, mas é local
+  e não vai pro GitHub); os atuais já estão lá.
+- Atalho **novo** das outras categorias: adicionar ao `.gitignore` em vez de commitar.
+- Antes de commitar, procurar segredos no diff (`git diff --cached | grep -iE 'pass|token|secret|key|://[^/ ]+:[^@ ]+@'`).
+- Não versionar `~/.config/fish/config.fish` (tem coisas da máquina); o `install.sh` só adiciona o `fish_greeting`.
+- O `install.sh` linka as functions **arquivo a arquivo** de propósito: os atalhos pessoais acima
+  continuam existindo só na máquina. Não trocar por um link da pasta inteira.
+
+## Outros
+
+- `hypr/` e `waybar/` são legado (setup atual: niri + DankMaterialShell), mas
+  `hypr/scripts/smart-terminal-niri.sh` é usado pelos binds do niri e precisa continuar nesse caminho.
+- Sprites da Illya e quadros da Broba não entram no repo (ver `fastfetch/README.md` e `README.md`).
