@@ -24,6 +24,8 @@ Regras práticas:
   e não vai pro GitHub); os atuais já estão lá.
 - Atalho **novo** das outras categorias: adicionar ao `.gitignore` em vez de commitar.
 - Antes de commitar, procurar segredos no diff (`git diff --cached | grep -iE 'pass|token|secret|key|://[^/ ]+:[^@ ]+@'`).
+- `fish/conf.d/abbrs.fish` é linkado pelo `install.sh`, então toda abreviação criada com `abbrAdd`
+  cai direto no repo. Revisar o diff dele antes de commitar e tirar o que for das categorias acima.
 - Não versionar `~/.config/fish/config.fish` (tem coisas da máquina); o `install.sh` só adiciona o `fish_greeting`.
 - O `install.sh` linka as functions **arquivo a arquivo** de propósito: os atalhos pessoais acima
   continuam existindo só na máquina. Não trocar por um link da pasta inteira.

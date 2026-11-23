@@ -98,6 +98,8 @@ install_fish() {
     for f in "$REPO"/fish/completions/*.fish; do
         link "$f" "$CONFIG/fish/completions/$(basename "$f")"
     done
+    # abreviações: com o link, o que o abbrAdd/abbrRm gravar já cai no repo
+    link "$REPO/fish/conf.d/abbrs.fish" "$CONFIG/fish/conf.d/abbrs.fish"
 }
 
 install_fastfetch() {

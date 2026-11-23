@@ -6,7 +6,7 @@ CachyOS. Setup atual: **niri + DankMaterialShell**, kitty, fish (prompt pure).
 |---|---|---|
 | `niri/` | `config.kdl` + `dms/*.kdl` (estes gerados/gerenciados pelo DankMaterialShell) | atual |
 | `kitty/` | `kitty.conf`, cores/abas geradas pelo DMS (`dank-*.conf`), fundo animado da Broba (`broba/`, desativado no `kitty.conf`) | atual |
-| `fish/` | functions e completions | atual |
+| `fish/` | functions, completions e abreviações (`conf.d/abbrs.fish`). Atalhos: `aliasHere`/`aliasRm`/`aliasMv`/`aliasClean`, `abbrAdd`/`abbrRm` | atual |
 | `fastfetch/` | illyafetch: greeting com sprite + fala da Illya ([README](fastfetch/README.md)) | atual |
 | `hypr/` | Hyprland (configs + scripts) | legado — exceto `hypr/scripts/smart-terminal-niri.sh`, usado pelos binds `Mod+Return`/`Mod+T` do niri |
 | `waybar/` | barra do Hyprland | legado |
