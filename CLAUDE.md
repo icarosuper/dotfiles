@@ -32,6 +32,7 @@ Regras práticas:
 
 ## Outros
 
-- `hypr/` e `waybar/` são legado (setup atual: niri + DankMaterialShell), mas
-  `hypr/scripts/smart-terminal-niri.sh` é usado pelos binds do niri e precisa continuar nesse caminho.
+- `hypr/` e `waybar/` são legado (setup atual: niri + DMS).
+- Programa novo que deva existir num sistema do zero: adicionar em `pacotes/repo.txt` ou `pacotes/aur.txt`.
+- Não versionar alias que abra agente de IA sem pedir permissão.
 - Sprites da Illya e quadros da Broba não entram no repo (ver `fastfetch/README.md` e `README.md`).

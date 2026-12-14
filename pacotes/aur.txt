@@ -1,0 +1,11 @@
+# Pacotes do AUR, instalados pelo ./install.sh pacotes (yay)
+
+# Tela de login do DMS (passos em README.md, "Depois de instalar")
+dux-greeter-bin
+
+slack-desktop
+zapzap-bin
+qimgv
+t3code-bin
+grok-bot
+linux-wallpaperengine-git

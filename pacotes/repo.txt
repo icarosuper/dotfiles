@@ -1,0 +1,47 @@
+# Pacotes dos repositórios (CachyOS/Arch), instalados pelo ./install.sh pacotes
+# Uma linha por pacote; # comenta.
+
+# Desktop
+niri
+dux-shell
+kitty
+xwayland-satellite
+wl-clipboard
+jq
+gnome-keyring
+cosmic-files
+
+# Terminal (illyafetch usa fastfetch, imagemagick e pacman-contrib)
+fastfetch
+imagemagick
+pacman-contrib
+noto-fonts-cjk
+python-pillow
+lazygit
+
+# Dev
+github-cli
+docker
+docker-buildx
+docker-compose
+bun
+go
+
+# Apps
+librewolf
+discord
+obsidian
+onlyoffice-bin
+mpv
+obs-studio
+pear-desktop
+syncthing
+proton-vpn-gtk-app
+
+# Jogos
+steam
+proton-cachyos-slr
+protonplus
+protontricks
+wine
+winetricks

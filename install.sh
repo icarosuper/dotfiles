@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Uso:
+#   ./install.sh pacotes   programas (pacotes/repo.txt e pacotes/aur.txt)
 #   ./install.sh niri   setup atual: niri + DankMaterialShell, kitty, fish, fastfetch da Illya
 #   ./install.sh hypr   setup antigo (legado): Hyprland + waybar, fish, fastfetch da Illya
 set -euo pipefail
@@ -23,17 +24,40 @@ link() {
     msg "link: $dst -> $src"
 }
 
+# Nomes de pacotes de um arquivo, sem comentários nem linhas vazias
+lista() { sed 's/#.*//' "$1" | xargs; }
+
+install_pacotes() {
+    local repo aur
+    read -ra repo <<<"$(lista "$REPO/pacotes/repo.txt")"
+    read -ra aur <<<"$(lista "$REPO/pacotes/aur.txt")"
+    msg "Pacotes dos repositórios"
+    sudo pacman -Syu --needed "${repo[@]}"
+    command -v yay >/dev/null || { warn "yay não encontrado: instale-o e rode de novo para os pacotes do AUR"; exit 1; }
+    msg "Pacotes do AUR"
+    yay -S --needed "${aur[@]}"
+}
+
 install_niri() {
     msg "Instalando pacotes do niri (requer sudo)"
     sudo pacman -S --needed --noconfirm niri kitty jq python-pillow
-    command -v dms >/dev/null || warn "DankMaterialShell (dms) não encontrado: instale pelo AUR/CachyOS antes de usar os binds do niri"
+    command -v dms >/dev/null || warn "DMS não encontrado: instale o pacote dux-shell (ou rode ./install.sh pacotes) antes de usar os binds do niri"
 
     # niri: os arquivos de dms/ são (re)gerados pelo DankMaterialShell; com a pasta
     # linkada, o que o DMS escrever já cai no repo
     link "$REPO/niri/config.kdl" "$CONFIG/niri/config.kdl"
     link "$REPO/niri/dms" "$CONFIG/niri/dms"
-    # os binds Mod+Return / Mod+T apontam para este script (caminho fixo no repo)
-    chmod +x "$REPO/hypr/scripts/smart-terminal-niri.sh"
+    # usado pelos binds Mod+Return / Mod+T
+    link "$REPO/niri/scripts" "$CONFIG/niri/scripts"
+
+    # apps que abrem com a sessão; o Proton VPN espera a bandeja do DMS existir
+    for f in "$REPO"/autostart/*.desktop; do
+        link "$f" "$CONFIG/autostart/$(basename "$f")"
+    done
+    for f in "$REPO"/systemd/*/*.conf; do
+        link "$f" "$CONFIG/systemd/user/${f#"$REPO/systemd/"}"
+    done
+    systemctl --user daemon-reload || true
 
     # kitty (dank-*.conf também são gerados pelo DMS a partir do wallpaper)
     for f in kitty.conf dank-tabs.conf dank-theme.conf; do
@@ -119,10 +143,11 @@ install_fastfetch() {
 }
 
 case "$MODE" in
+    pacotes) install_pacotes; msg "Feito. Agora: ./install.sh niri"; exit 0 ;;
     niri) install_niri ;;
     hypr) install_hypr ;;
     *)
-        warn "escolha o setup: ./install.sh niri  (atual)  ou  ./install.sh hypr  (legado)"
+        warn "escolha: ./install.sh pacotes  (programas), ./install.sh niri  (setup atual)  ou  ./install.sh hypr  (legado)"
         exit 1
         ;;
 esac
