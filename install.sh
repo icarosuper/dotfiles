@@ -50,6 +50,17 @@ install_niri() {
     # usado pelos binds Mod+Return / Mod+T
     link "$REPO/niri/scripts" "$CONFIG/niri/scripts"
 
+    # DMS: copiado (não linkado), porque ele regrava o settings.json e guarda coisas da máquina
+    mkdir -p "$CONFIG/dms"
+    for f in settings.json plugins.lock.json; do
+        if [[ -e "$CONFIG/dms/$f" ]] && ! cmp -s "$REPO/dms/$f" "$CONFIG/dms/$f"; then
+            cp "$CONFIG/dms/$f" "$CONFIG/dms/$f.bak.$(date +%s)"
+            warn "backup: $CONFIG/dms/$f.bak.*"
+        fi
+        cp "$REPO/dms/$f" "$CONFIG/dms/$f"
+    done
+    msg "DMS configurado. Para os plugins: dms plugins restore && systemctl --user restart dms"
+
     # apps que abrem com a sessão; o Proton VPN espera a bandeja do DMS existir
     for f in "$REPO"/autostart/*.desktop; do
         link "$f" "$CONFIG/autostart/$(basename "$f")"

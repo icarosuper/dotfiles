@@ -1,0 +1,17 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
+    },
+    "emojiLauncher": {
+      "repo": "https://github.com/devnullvoid/dms-emoji-launcher",
+      "commit": "cd7bbba76c0d9b8da65337de5125659846e1ce5c"
+    },
+    "linuxWallpaperEngine": {
+      "repo": "https://github.com/sgtaziz/dms-wallpaperengine",
+      "commit": "6b721d80f84a685ca52a577be557c7e6d137437f"
+    }
+  }
+}

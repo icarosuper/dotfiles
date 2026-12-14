@@ -18,6 +18,7 @@ pacman-contrib
 noto-fonts-cjk
 python-pillow
 lazygit
+superfile
 
 # Dev
 github-cli

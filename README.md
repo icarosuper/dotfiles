@@ -6,6 +6,7 @@ CachyOS. Setup atual: **niri + DMS** (pacote `dux-shell`, antigo DankMaterialShe
 |---|---|---|
 | `pacotes/` | programas para instalar num sistema novo: `repo.txt` (CachyOS/Arch) e `aur.txt` | atual |
 | `niri/` | `config.kdl`, `scripts/` e `dms/*.kdl` (estes gerenciados pelo DMS: atalhos, monitores, cores) | atual |
+| `dms/` | `settings.json` do DMS e os plugins usados, com a versão exata (`plugins.lock.json`) | atual |
 | `autostart/`, `systemd/` | ZapZap e Proton VPN abrindo com a sessão (o Proton espera a bandeja do DMS) | atual |
 | `kitty/` | `kitty.conf`, cores/abas geradas pelo DMS (`dank-*.conf`), fundo animado da Broba (`broba/`, desativado no `kitty.conf`) | atual |
 | `fish/` | functions, completions e abreviações (`conf.d/abbrs.fish`). Atalhos: `aliasHere`/`aliasRm`/`aliasMv`/`aliasClean`, `abbrAdd`/`abbrRm` | atual |
@@ -70,4 +71,5 @@ mais rápidas, sem barra de título e sem canto ativo. Espaçamento e cantos vê
 - `~/.config/fish/config.fish` (só a parte do `fish_greeting` é adicionada pelo `install.sh`)
 - Atalhos pessoais do fish (repos privados, ssh, caminhos de pastas, credenciais): ficam só na máquina. Regras em [CLAUDE.md](CLAUDE.md)
 - Sprites da Illya (`~/Docs/Media/Illyasviel von Einzbern/`) e quadros da Broba (`kitty/broba/quadros/`, gerados pelo `gerar_quadros.py`)
-- Configs do DMS fora do niri/kitty (por enquanto), e scripts em `~/.local/bin` (ex.: `broba`)
+- Do DMS: login automático, wallpapers e opções dos plugins (`plugin_settings.json`), que dependem da máquina
+- Scripts em `~/.local/bin` (ex.: `broba`)
