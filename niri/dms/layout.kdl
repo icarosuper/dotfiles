@@ -16,22 +16,13 @@ layout {
 }
 
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 13
     clip-to-geometry true
     tiled-state true
     draw-border-with-background false
 }
 
-layer-rule {
-    exclude namespace="^dms:bar$"
-    background-effect {
-        xray false
-    }
-}
-
-window-rule {
-    match app-id="^com.danklinux.dms$"
-    background-effect {
-        xray false
-    }
+blur {
+    passes 3
+    offset 4.3
 }

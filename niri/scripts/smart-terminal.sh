@@ -1,6 +1,6 @@
 #!/bin/bash
 # Opens kitty in the same directory as the focused terminal, or $HOME otherwise.
-# Versão Niri (equivalente ao hypr/scripts/smart-terminal.sh).
+# Versão niri do hypr/scripts/smart-terminal.sh (Hyprland).
 
 TERM_CLASSES=("kitty")
 
