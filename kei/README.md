@@ -39,6 +39,9 @@ O `install.sh` põe os arquivos no lugar. Falta escolher o tema à mão em três
 - **superfile:** `theme = "kei"` em `~/.config/superfile/config.toml`
 - **YouTube Music** (`pear-desktop`): importar `~/.local/share/kei/ytmusic/kei.css` no menu de temas, em Opções
 
+Atalhos: no mpv, `↑`/`↓` mudam o volume (`Shift` com elas pula 1 minuto) e ele fecha no fim do vídeo; no qimgv,
+`Q` fecha.
+
 No mpv mudam só os controles e as mensagens. As legendas ficam no padrão, para continuarem fáceis de ler.
 
 **COSMIC Files:** `programas/cosmic/tema.py` escreve as cores e `icones.sh` monta as pastas rosa a partir

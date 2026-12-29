@@ -100,7 +100,11 @@ install_kei() {
     link "$P/bat/config" "$CONFIG/bat/config"
     link "$P/bat/Kei.tmTheme" "$CONFIG/bat/themes/Kei.tmTheme"
     link "$P/mpv/mpv.conf" "$CONFIG/mpv/mpv.conf"
+    link "$P/mpv/input.conf" "$CONFIG/mpv/input.conf"
     link "$P/mpv/osc.conf" "$CONFIG/mpv/script-opts/osc.conf"
+    # qimgv: copiado, porque ele regrava o arquivo; não mexe em um que já exista
+    if [[ -e "$CONFIG/qimgv/qimgv.conf" ]]; then warn "qimgv.conf já existe, mantido (o do repo só acrescenta o atalho Q)"
+    else mkdir -p "$CONFIG/qimgv"; cp "$P/qimgv/qimgv.conf" "$CONFIG/qimgv/qimgv.conf"; fi
     link "$P/ytmusic/kei.css" "$HOME/.local/share/kei/ytmusic/kei.css"
     if command -v bat >/dev/null; then bat cache --build >/dev/null; fi
     python3 "$P/cosmic/tema.py" "$CONFIG/cosmic"
