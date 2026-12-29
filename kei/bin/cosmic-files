@@ -1,0 +1,5 @@
+#!/bin/sh
+# COSMIC Files com a barra lateral fechada ao abrir; se faltar biblioteca, usa o do sistema.
+K="$HOME/.local/share/kei/cosmic-files/cosmic-files"
+if [ -x "$K" ] && ! ldd "$K" 2>/dev/null | grep -q 'not found'; then exec "$K" "$@"; fi
+exec /usr/bin/cosmic-files "$@"

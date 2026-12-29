@@ -91,6 +91,20 @@ install_kei() {
     link "$REPO/kei/retire/shell.qml" "$HOME/.local/share/kei/retire/shell.qml"
     link "$REPO/kei/kei-theme.json" "$HOME/.local/share/kei/kei-theme.json"
     link "$REPO/kei/btop/kei.theme" "$CONFIG/btop/themes/kei.theme"
+    # cores dos programas
+    local P="$REPO/kei/programas"
+    link "$P/micro/kei.micro" "$CONFIG/micro/colorschemes/kei.micro"
+    link "$P/superfile/kei.toml" "$CONFIG/superfile/theme/kei.toml"
+    link "$P/lazygit/config.yml" "$CONFIG/lazygit/config.yml"
+    link "$P/cava/config" "$CONFIG/cava/config"
+    link "$P/bat/config" "$CONFIG/bat/config"
+    link "$P/bat/Kei.tmTheme" "$CONFIG/bat/themes/Kei.tmTheme"
+    link "$P/mpv/mpv.conf" "$CONFIG/mpv/mpv.conf"
+    link "$P/mpv/osc.conf" "$CONFIG/mpv/script-opts/osc.conf"
+    link "$P/ytmusic/kei.css" "$HOME/.local/share/kei/ytmusic/kei.css"
+    if command -v bat >/dev/null; then bat cache --build >/dev/null; fi
+    python3 "$P/cosmic/tema.py" "$CONFIG/cosmic"
+    bash "$P/cosmic/icones.sh" || warn "pastas rosa não instaladas: rode kei/programas/cosmic/icones.sh de novo"
     [[ -d "$HOME/.local/share/kei/sprites" ]] || warn "imagens da Kei não encontradas em ~/.local/share/kei (não são versionadas): ver kei/README.md"
 }
 

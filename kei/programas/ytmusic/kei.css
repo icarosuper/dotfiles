@@ -1,0 +1,35 @@
+/* Kei para o YouTube Music: barra de progresso = carga do canhão */
+html, body, ytmusic-app {
+  --ytmusic-background:#170c13 !important; --ytmusic-general-background-a:#170c13 !important; --ytmusic-general-background-c:#170c13 !important;
+  --ytmusic-player-bar-background:#261520 !important; --ytmusic-nav-bar:#170c13 !important; --ytmusic-player-page-background:#170c13 !important;
+  --ytmusic-search-background:#261520 !important; --ytmusic-menu-popup-background:#261520 !important; --ytmusic-dropdown-background:#261520 !important;
+  --ytmusic-dialog-background-color:#261520 !important; --ytmusic-brand-background-solid:#170c13 !important; --ytmusic-static-brand-red:#ff7ab8 !important;
+  --ytmusic-playback-progress-color:#ff7ab8 !important; --ytmusic-setting-item-toggle-active:#ff7ab8 !important; --paper-slider-active-color:#ff7ab8 !important;
+}
+body, #nav-bar-background, #mini-guide-background, #guide-wrapper, #player-page { background:#170c13 !important; }
+ytmusic-player-bar { background:#261520 !important; box-shadow:0 -1px 0 #ff7ab8; }
+#mini-guide-background, #guide-wrapper { border-right:1px solid #4a2a3c !important; }
+::selection { background:#ff7ab8; color:#170c13; }
+::-webkit-scrollbar-thumb { background:#ff7ab8 !important; }
+
+/* carga: células rosa separadas, núcleo dourado no cursor */
+ytmusic-player-bar #progress-bar #progressContainer { height:8px !important; margin-top:-4px; background:#4a2a3c !important; -webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px); }
+ytmusic-player-bar #progress-bar #primaryProgress { height:8px !important; background:#ff7ab8 !important; }
+ytmusic-player-bar #progress-bar #secondaryProgress { background:none !important; }
+ytmusic-player-bar #progress-bar .slider-knob-inner { background:#f2c46d !important; border-color:#f2c46d !important; border-radius:0 !important; transform:rotate(45deg) !important; }
+#volume-slider #primaryProgress { background:#ff7ab8 !important; }
+#volume-slider .slider-knob-inner { background:#ff7ab8 !important; border-color:#ff7ab8 !important; }
+ytmusic-player-bar #play-pause-button { color:#ff7ab8 !important; --iron-icon-fill-color:#ff7ab8; }
+ytmusic-player-bar .title { color:#f4e6ec !important; }
+ytmusic-player-bar .byline, ytmusic-player-bar .time-info { color:#cbb0bd !important; }
+
+ytmusic-browse-response .background-gradient { background-image:linear-gradient(rgba(23,12,19,.6),#170c13) !important; }
+/* cantos cortados dos painéis */
+ytmusic-chip-cloud-chip-renderer a { background:#3a2030 !important; color:#f4e6ec !important; border-radius:0 !important; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+ytmusic-chip-cloud-chip-renderer a:hover { background:#5a2a45 !important; }
+ytmusic-chip-cloud-chip-renderer[is-selected] a, ytmusic-chip-cloud-chip-renderer.iron-selected a { background:#ff7ab8 !important; }
+ytmusic-chip-cloud-chip-renderer[is-selected] a *, ytmusic-chip-cloud-chip-renderer.iron-selected a * { color:#170c13 !important; }
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item { background:#3a2030 !important; box-shadow:inset 3px 0 0 #ff7ab8; }
+ytmusic-guide-entry-renderer[active] .title, ytmusic-guide-entry-renderer[active] .guide-icon { color:#ff7ab8 !important; }
+ytmusic-search-box .search-box { background:#261520 !important; }
+ytmusic-carousel-shelf-basic-header-renderer .title, .ytmusic-carousel-shelf-basic-header-renderer.title { color:#ff7ab8 !important; }

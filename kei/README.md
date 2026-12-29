@@ -18,7 +18,8 @@ carregam, mas ficam sem os desenhos.
 | `fish/functions/keifetch.fish`, `fastfetch/kei*` | greeting do terminal (usa o `illya-pixel.py`) |
 | `fish/conf.d/kei.fish` | reclama quando um comando falha. Controle: `kei on\|off\|mute\|unmute` |
 | `kei/kei-theme.json`, `kei/btop/` | cores do DMS e do btop |
-| `kei/bin/` | `kei-notify` (notificação com expressão) e `kei-poweroff` (animação e desliga; `--test` só mostra) |
+| `kei/bin/` | `kei-notify` (notificação com expressão), `kei-poweroff` (animação e desliga; `--test` só mostra) e `cosmic-files` (ver abaixo) |
+| `kei/programas/` | cores do micro, superfile, lazygit, bat, cava, mpv, YouTube Music e COSMIC Files |
 
 ## Animações
 
@@ -29,3 +30,19 @@ misturada com a do início para o loop não cortar.
 
 O humor pode ser forçado escrevendo `idle`, `walk`, `panic`, `party`, `dance`, `sleep` ou `hang` em
 `~/.cache/keifetch/state`.
+
+## Programas
+
+O `install.sh` põe os arquivos no lugar. Falta escolher o tema à mão em três:
+
+- **micro:** `"colorscheme": "kei"` em `~/.config/micro/settings.json`
+- **superfile:** `theme = "kei"` em `~/.config/superfile/config.toml`
+- **YouTube Music** (`pear-desktop`): importar `~/.local/share/kei/ytmusic/kei.css` no menu de temas, em Opções
+
+No mpv mudam só os controles e as mensagens. As legendas ficam no padrão, para continuarem fáceis de ler.
+
+**COSMIC Files:** `programas/cosmic/tema.py` escreve as cores e `icones.sh` monta as pastas rosa a partir
+do pacote `papirus-icon-theme` (GPL-3.0), sem instalar o pacote. A barra lateral sempre abre aberta e não há
+opção para isso, então `build.sh` compila a versão instalada com uma linha a mais, que a deixa fechada.
+O `cosmic-files` de `kei/bin/` usa essa versão e, se ela não existir ou faltar biblioteca, abre a do sistema.
+Rodar o `build.sh` de novo quando o pacote atualizar.

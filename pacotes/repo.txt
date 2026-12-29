@@ -19,6 +19,9 @@ noto-fonts-cjk
 python-pillow
 lazygit
 superfile
+micro
+bat
+cava
 
 # Dev
 github-cli

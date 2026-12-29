@@ -1,0 +1,76 @@
+##############################################
+#                                            #
+#                    Kei                    #
+#                                            #
+##############################################
+
+
+# This contains the theme config file for superfile! For more details see:
+# https://superfile.dev/configure/custom-theme/
+
+###############################################################################
+#                           Code Syntax Highlighting                          #
+###############################################################################
+
+# Find one you like at: https://github.com/alecthomas/chroma/blob/master/styles.
+
+code_syntax_highlight = "rose-pine-moon"
+
+###############################################################################
+#                                 Base Colors                                 #
+###############################################################################
+
+#-- Full Screen
+full_screen_fg = "#f4e6ec"
+full_screen_bg = "#170c13"
+
+#-- Gradient
+# Note: This currently only supports two colors.
+gradient_color = ["#ff7ab8", "#f2c46d"]
+directory_icon_color = ""
+
+#-- File Panel
+file_panel_fg = "#f4e6ec"
+file_panel_bg = "#170c13"
+file_panel_border = "#4a2a3c"
+file_panel_border_active = "#ff7ab8"
+file_panel_top_directory_icon = "#f2c46d"
+file_panel_top_path = "#ff7ab8"
+file_panel_item_selected_fg = "#f2c46d"
+file_panel_item_selected_bg = "#3a2030"
+
+#-- Footer
+footer_fg = "#cbb0bd"
+footer_bg = "#170c13"
+footer_border = "#4a2a3c"
+footer_border_active = "#ff7ab8"
+
+#-- Sidebar
+sidebar_fg = "#cbb0bd"
+sidebar_bg = "#170c13"
+sidebar_title = "#ff7ab8"
+sidebar_border = "#170c13"
+sidebar_border_active = "#ff7ab8"
+sidebar_item_selected_fg = "#f2c46d"
+sidebar_item_selected_bg = "#3a2030"
+sidebar_divider = "#4a2a3c"
+
+#-- Modals
+modal_fg = "#f4e6ec"
+modal_bg = "#261520"
+modal_border_active = "#ff7ab8"
+modal_cancel_fg = "#170c13"
+modal_cancel_bg = "#cbb0bd"
+modal_confirm_fg = "#170c13"
+modal_confirm_bg = "#ff7ab8"
+
+#-- Help Menu
+help_menu_hotkey = "#f2c46d"
+help_menu_title = "#ff7ab8"
+
+#-- Special
+cursor = "#ff7ab8"
+correct = "#8fe3a8"
+error = "#ff5c6c"
+hint = "#8fd3ff"
+cancel = "#ff5c6c"
