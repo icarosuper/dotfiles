@@ -26,3 +26,8 @@ blur {
     passes 3
     offset 4.3
 }
+
+layer-rule {
+    match namespace="^dms:notification-popup$"
+    block-out-from "screencast"
+}

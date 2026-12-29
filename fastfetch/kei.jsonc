@@ -1,0 +1,30 @@
+// Kei fetch: runs through `keifetch` (fish), which picks sprite, quote and greeting
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": { "type": "none", "padding": { "top": 0, "left": 2, "right": 3 } },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "38;2;255;122;184", "separator": "90", "output": "38;2;244;230;236" },
+    "percent": { "type": 3, "color": { "green": "38;2;255;122;184", "yellow": "38;2;242;196;109", "red": "38;2;255;84;112" } },
+    "bar": { "char": { "elapsed": "■", "total": "·" }, "width": 22, "border": { "left": "", "right": "" } },
+    "size": { "binaryPrefix": "iec", "ndigits": 0 }
+  },
+  "modules": [
+    "break", "break", "break",
+    { "type": "title", "format": "{#1;38;2;244;230;236}{user-name}{#0;38;2;179;151;165}@{#1;38;2;255;122;184}{host-name}" },
+    { "type": "command", "key": " ", "format": "{#38;2;242;196;109}{}",
+      "text": "printf '%s\\033[0;38;2;179;151;165m  %s' \"${KEI_HI:-Hello, Sensei.}\" \"$(LC_ALL=C date +'%H:%M · %a, %b %-d')\"" },
+    "break",
+    { "type": "command", "key": " ", "text": "printf '%s' \"$KEI_Q1\"", "format": "{#3;38;2;244;230;236}{}" },
+    { "type": "command", "key": " ", "text": "printf '%s' \"$KEI_Q2\"", "format": "{#3;38;2;244;230;236}{}" },
+    "break",
+    { "type": "uptime", "key": "󰅐 uptime     ", "format": "{?days}{days}d {?}{hours}h {minutes}m" },
+    { "type": "command", "key": "󱦟 installed  ", "text": "echo \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days ago\"" },
+    { "type": "command", "key": "󰚰 updated    ",
+      "text": "t=$(grep 'starting full system upgrade' /var/log/pacman.log | tail -1 | cut -c2-25); d=$(( ($(date +%s) - $(date -d \"$t\" +%s)) / 86400 )); [ $d -eq 0 ] && echo today || echo \"${d}d ago\"" },
+    { "type": "command", "key": "󰏗 pending    ",
+      "text": "n=$(cat ~/.cache/illyafetch/updates 2>/dev/null); [ -z \"$n\" ] && echo checking… || { [ \"$n\" -eq 0 ] && echo 'up to date' || echo \"$n packages\"; }" },
+    { "type": "disk", "key": "󰋊 storage    ", "folders": "/", "format": "{size-free} free of {size-total}" },
+    { "type": "disk", "key": "             ", "folders": "/", "format": "{size-percentage-bar} {size-percentage}" }
+  ]
+}

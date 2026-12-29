@@ -5,6 +5,11 @@
 fish/functions/midori.fish
 fish/functions/yuzu.fish
 fish/functions/rasp.fish
+fish/functions/ssh.fish
+fish/functions/__kei_hostfetch.fish
+fish/conf.d/kei-ssh.fish
+# imagens do jogo (tema da Kei)
+dms/plugins/kei*/assets/
 # switch
 fish/functions/boot-switch.fish
 # caminhos de pastas da máquina

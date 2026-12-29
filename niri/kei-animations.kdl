@@ -1,0 +1,58 @@
+// Janelas da Kei: abrem como holograma em faixas e fecham como o halo apagando.
+// Para desfazer: apagar este arquivo ou o include dele no config.kdl.
+animations {
+    window-open {
+        duration-ms 240
+        curve "ease-out-quad"
+        custom-shader r"
+            float kh(float n) { return fract(sin(n * 91.17 + niri_random_seed * 7.3) * 43758.5453); }
+
+            vec4 kat(vec2 c) {
+                if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0) return vec4(0.0);
+                vec3 t = niri_geo_to_tex * vec3(c, 1.0);
+                return texture2D(niri_tex, t.st);
+            }
+
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                vec3 pink = vec3(1.0, 0.478, 0.722);
+                float p = niri_clamped_progress;
+                vec2 c = coords_geo.xy;
+                if (c.y < 0.0 || c.y > 1.0) return vec4(0.0);
+                float r = kh(floor(c.y * size_geo.y / 18.0));
+                float t = smoothstep(0.0, 1.0, clamp(p * 2.1 - c.y * 0.75 - r * 0.35, 0.0, 1.0));
+                vec4 k = kat(vec2(c.x + (1.0 - t) * (r - 0.5) * 0.18, c.y));
+                float line = 0.72 + 0.28 * step(1.5, mod(c.y * size_geo.y, 3.0));
+                float l = dot(k.rgb, vec3(0.3, 0.6, 0.1));
+                vec3 holo = pink * (0.35 + l) * line * k.a;
+                vec4 o = vec4(mix(holo, k.rgb, t * t), k.a) * smoothstep(0.0, 0.35, t);
+                if (c.x >= 0.0 && c.x <= 1.0) {
+                    float e = exp(-abs(c.y - (p * 1.5 - 0.2)) * size_geo.y / 7.0) * (1.0 - p) * 0.9;
+                    o = o * (1.0 - e) + vec4(pink, 1.0) * e;
+                }
+                return o;
+            }
+        "
+    }
+    window-close {
+        duration-ms 220
+        curve "linear"
+        custom-shader r"
+            float kh(float n) { return fract(sin(n * 91.17 + niri_random_seed * 7.3) * 43758.5453); }
+
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                vec3 pink = vec3(1.0, 0.478, 0.722);
+                float p = niri_clamped_progress;
+                float thin = min(1.0, 4.0 / size_geo.y);
+                float s = mix(1.0, thin, smoothstep(0.15, 0.7, p));
+                float w = mix(1.0, 0.0, smoothstep(0.7, 1.0, p));
+                vec2 q = vec2((coords_geo.x - 0.5) / max(w, 0.001) + 0.5, (coords_geo.y - 0.5) / s + 0.5);
+                if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return vec4(0.0);
+                vec3 t = niri_geo_to_tex * vec3(q, 1.0);
+                vec4 k = texture2D(niri_tex, t.st);
+                float f = smoothstep(0.1, 0.6, p);
+                float fl = 1.0 - 0.55 * step(0.5, kh(floor(p * 11.0))) * step(p, 0.6) * step(0.02, p);
+                return vec4(mix(k.rgb, pink * k.a, f), k.a) * fl;
+            }
+        "
+    }
+}

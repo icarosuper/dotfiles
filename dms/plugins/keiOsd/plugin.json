@@ -1,0 +1,1 @@
+{"id":"keiOsd","name":"Kei: volume","description":"Volume e brilho no cano do canhao; o controle continua sendo o do DMS","version":"1.0.0","author":"icaro","type":"daemon","capabilities":["osd"],"component":"./Main.qml","icon":"volume_up","permissions":["settings_read"]}

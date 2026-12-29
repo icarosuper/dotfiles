@@ -1,0 +1,26 @@
+{
+  "dark": {
+    "name": "Kei",
+    "primary": "#ff7ab8",
+    "primaryText": "#3a0b22",
+    "primaryContainer": "#7a2a50",
+    "secondary": "#f2c46d",
+    "tertiary": "#5cc4e8",
+    "surface": "#1d1018",
+    "surfaceText": "#f4e6ec",
+    "surfaceVariant": "#4a303f",
+    "surfaceVariantText": "#d3b8c5",
+    "surfaceTint": "#ff7ab8",
+    "background": "#170c13",
+    "backgroundText": "#f4e6ec",
+    "outline": "#9c7a8b",
+    "surfaceContainerLowest": "#130910",
+    "surfaceContainerLow": "#22131c",
+    "surfaceContainer": "#291722",
+    "surfaceContainerHigh": "#34202c",
+    "surfaceContainerHighest": "#402937",
+    "error": "#ff5470",
+    "warning": "#f2c46d",
+    "info": "#5cc4e8"
+  }
+}

@@ -1,0 +1,1 @@
+{"id":"keiStatus","name":"Kei: status","description":"CPU e RAM em celulas","version":"1.0.0","author":"icaro","type":"widget","capabilities":["dankbar-widget"],"component":"./Main.qml","icon":"memory","permissions":["settings_read"]}

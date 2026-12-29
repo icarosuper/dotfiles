@@ -1,0 +1,6 @@
+// Cursor da Kei. Vem depois do dms/cursor.kdl de propósito: ganha do cursor escolhido no DMS.
+// Para voltar ao do DMS, apague a linha do include no config.kdl.
+cursor {
+    xcursor-theme "Kei"
+    xcursor-size 24
+}

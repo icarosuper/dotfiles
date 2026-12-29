@@ -36,4 +36,5 @@ Regras práticas:
 - `dms/settings.json` é cópia de `~/.config/dms/settings.json`. Ao sincronizar: `jq 'del(.greeterAutoLogin)'` e conferir se não há localização (clima).
 - Programa novo que deva existir num sistema do zero: adicionar em `pacotes/repo.txt` ou `pacotes/aur.txt`.
 - Não versionar alias que abra agente de IA sem pedir permissão.
-- Sprites da Illya não entram no repo (ver `fastfetch/README.md`).
+- Sprites da Illya e imagens/vozes da Kei não entram no repo (ver `fastfetch/README.md` e `kei/README.md`).
+- O tema da Kei também tem partes só da máquina: a tela de ssh e os scripts que citam servidores ou discos.

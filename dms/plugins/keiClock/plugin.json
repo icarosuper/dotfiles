@@ -1,0 +1,1 @@
+{"id":"keiClock","name":"Kei: clock","description":"Relogio em fonte pixel","version":"1.0.0","author":"icaro","type":"widget","capabilities":["dankbar-widget"],"component":"./Main.qml","icon":"schedule","permissions":["settings_read"]}

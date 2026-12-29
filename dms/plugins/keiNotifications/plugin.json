@@ -1,0 +1,1 @@
+{"id":"keiNotifications","name":"Kei: notifications","description":"Popups de notificacao com o retrato da Kei na lateral","version":"1.0.0","author":"icaro","type":"daemon","capabilities":["notifications"],"component":"./Main.qml","icon":"notifications","permissions":["settings_read"]}

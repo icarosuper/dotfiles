@@ -1,0 +1,5 @@
+#!/bin/sh
+# Kei cai (Battle Retire) e o PC desliga. Teste sem desligar: kei-poweroff --test
+# Se a animação falhar ou travar, desliga do mesmo jeito em no máximo 6 s.
+timeout -k 1 6 qs -p "$HOME/.local/share/kei/retire/shell.qml" >/dev/null 2>&1
+[ "$1" = "--test" ] || systemctl poweroff

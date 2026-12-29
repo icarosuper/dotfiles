@@ -1,0 +1,11 @@
+#!/bin/sh
+# Notificação com a expressão da Kei.
+# uso: kei-notify [-u low|normal|critical] [-a app] [-v voz] HUMOR TITULO [TEXTO]
+# humores: calm reminder annoyed proud happy flustered angry worried sad hurt
+D="$HOME/.local/share/kei"; urg=normal; app=Kei; voice=
+while getopts u:a:v: o; do case $o in u) urg=$OPTARG ;; a) app=$OPTARG ;; v) voice=$OPTARG ;; *) exit 2 ;; esac; done
+shift $((OPTIND - 1))
+img="$D/notify/$1.png"; [ -e "$img" ] || img="$D/notify/calm.png"
+[ -n "$voice" ] && [ -e "$D/voice/$voice.ogg" ] && mpv --no-terminal --no-video --no-config --volume=70 "$D/voice/$voice.ogg" >/dev/null 2>&1 &
+# o rosto vai como ícone do app: aparece só na esquerda (plugin keiNotifications)
+exec notify-send -a "$app" -u "$urg" --app-icon="$img" "$2" "$3"

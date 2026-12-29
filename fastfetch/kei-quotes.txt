@@ -1,0 +1,36 @@
+# mood|quote  (official lines, English from bluearchive.wiki)
+# moods: calm | shy | angry | happy
+calm|Ah, you're here. Let's get started then.
+calm|Don't worry. I won't disappear.
+calm|So... It's okay. Everything is okay. I'll continue to be here.
+calm|I am just myself.
+calm|I am here.
+calm|It's important to stay consistent.
+calm|I wonder...what that tastes like?
+calm|Getting my own body...has its drawbacks too...
+calm|Work hard, but in moderation. And relax in moderation.
+calm|You're eating properly, right?
+calm|Welcome, Sensei. Let's organize what we need to do today.
+shy|D-Do I hate it? I-It's more of...!
+shy|...Don't JUST call me cute...
+shy|I'm just saying this here... But I don't hate you that much.
+shy|Why are you patting my head all of a sudden?!
+shy|...I didn't tell you to stop, though...?
+shy|Wh-When did I say that?!
+shy|I-I'm not ticklish at all!
+shy|...Once in a while is fine, though, I guess.
+angry|What have you been getting up to? You're late!
+angry|...What's with that smug look on your face?!
+angry|Stop calling me cute!
+angry|That's rude. I'm not even that bad.
+angry|What. Don't call me if it's not important.
+angry|You laughed?! Sensei, you just laughed, right?! I saw you!
+angry|Seriously, this adult just says anything!
+angry|Are you listening, Sensei? You need to be diligent!
+angry|Geez! There's a time and place for everything!
+happy|I see... So this is what it means to feel relaxed...
+happy|Heehee... Just standing up feels nice...
+happy|As expected. Did you see that, Sensei?
+happy|Hmph. You should thank me more, Sensei.
+happy|Yes. I knew you'd pull it off in no time.
+happy|...Good job, Sensei.

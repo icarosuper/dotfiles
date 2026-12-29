@@ -1,0 +1,1 @@
+{"id":"keiPowerMenu","name":"Kei: power menu","description":"Menu de energia com itens da Millennium; teclas e confirmacao sao as do DMS","version":"1.0.0","author":"icaro","type":"daemon","capabilities":["power-menu"],"component":"./Main.qml","icon":"power_settings_new","permissions":["settings_read"]}

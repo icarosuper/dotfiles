@@ -1,3 +1,3 @@
-function updateAndPoweroff --wraps='up && poweroff' --wraps='update && poweroff' --description 'alias updateAndPoweroff=up && poweroff'
-    up && poweroff $argv
+function updateAndPoweroff --description 'atualiza e desliga (com a Kei)'
+    up && kei-poweroff
 end

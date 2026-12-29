@@ -1,0 +1,1 @@
+{"id":"keiLauncher","name":"Kei: launcher","description":"Visual do launcher; busca, teclas e resultados sao os do DMS","version":"1.0.0","author":"icaro","type":"daemon","capabilities":["launcher-style"],"component":"./Main.qml","icon":"search","permissions":["settings_read"]}

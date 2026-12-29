@@ -1,0 +1,1 @@
+{"id":"keiChibi","name":"Kei: chibi","description":"A Kei na barra, com o humor do momento e os updates pendentes","version":"1.0.0","author":"icaro","type":"widget","capabilities":["dankbar-widget"],"component":"./Main.qml","icon":"face","permissions":["settings_read"]}

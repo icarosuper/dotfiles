@@ -1,0 +1,1 @@
+{"id":"keiWorkspaces","name":"Kei: workspaces","description":"Workspaces como celulas de carga do canhao","version":"1.0.0","author":"icaro","type":"widget","capabilities":["dankbar-widget"],"component":"./Main.qml","icon":"view_week","permissions":["settings_read"]}

@@ -2,7 +2,7 @@
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
-  "configVersion": 42,
+  "configVersion": 52,
   "niriLayoutGapsOverride": 6,
   "interfaceStyle": "expressive",
   "density": "comfortable",
@@ -21,14 +21,27 @@
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 0,
+      "position": 3,
       "screenPreferences": [
         "all"
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        "launcherButton",
-        "workspaceSwitcher",
+        {
+          "id": "launcherButton",
+          "enabled": true,
+          "launcherLogoMode": "custom",
+          "launcherLogoCustomPath": "/home/icaro/.local/share/kei/material/launcher-millennium.png",
+          "launcherLogoSizeOffset": 4
+        },
+        {
+          "id": "keiWorkspaces",
+          "enabled": true
+        },
+        {
+          "id": "keiChibi",
+          "enabled": true
+        },
         {
           "id": "focusedWindow",
           "enabled": false
@@ -36,7 +49,10 @@
       ],
       "centerWidgets": [
         "music",
-        "clock",
+        {
+          "id": "keiClock",
+          "enabled": true
+        },
         {
           "id": "weather",
           "enabled": false
@@ -45,17 +61,20 @@
       "rightWidgets": [
         "systemTray",
         "clipboard",
-        "cpuUsage",
-        "memUsage",
+        {
+          "id": "keiStatus",
+          "enabled": true
+        },
         "notificationButton",
         {
           "id": "battery",
-          "enabled": false
+          "enabled": false,
+          "batteryDirection": "vertical"
         },
         "controlCenterButton"
       ],
       "spacing": 4,
-      "innerPadding": 2,
+      "innerPadding": 3,
       "barInsetPadding": -1,
       "barLengthPadding": 0,
       "barLengthMode": "full",
@@ -74,7 +93,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -82,9 +101,9 @@
       "borderColor": "surfaceText",
       "borderOpacity": 1,
       "borderThickness": 1,
-      "widgetOutlineEnabled": false,
+      "widgetOutlineEnabled": true,
       "widgetOutlineColor": "primary",
-      "widgetOutlineOpacity": 1,
+      "widgetOutlineOpacity": 0.35,
       "widgetOutlineThickness": 1,
       "fontScale": 1,
       "iconScale": 1,
@@ -136,6 +155,7 @@
       "spacing": 8,
       "itemSpacing": 8,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -143,10 +163,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -390,5 +412,18 @@
       }
     }
   ],
-  "lockScreenShowPowerActions": true
+  "lockScreenShowPowerActions": true,
+  "motionDuration": 0,
+  "clockFormat": "24h",
+  "showSeconds": false,
+  "showWeekNumber": false,
+  "currentThemeName": "custom",
+  "customThemeFile": "/home/icaro/.local/share/kei/kei-theme.json",
+  "currentThemeCategory": "custom",
+  "customPowerActionPowerOff": "/home/icaro/.local/bin/kei-poweroff",
+  "useSystemSoundTheme": true,
+  "soundLogin": true,
+  "lockScreenWallpaperPath": "/home/icaro/.local/share/kei/lock.png",
+  "lockScreenBlurStrength": 0,
+  "lockScreenScrimOpacity": 20
 }

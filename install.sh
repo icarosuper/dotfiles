@@ -47,6 +47,9 @@ install_niri() {
     # linkada, o que o DMS escrever já cai no repo
     link "$REPO/niri/config.kdl" "$CONFIG/niri/config.kdl"
     link "$REPO/niri/dms" "$CONFIG/niri/dms"
+    for f in "$REPO"/niri/kei-*.kdl; do
+        link "$f" "$CONFIG/niri/$(basename "$f")"
+    done
     # usado pelos binds Mod+Return / Mod+T
     link "$REPO/niri/scripts" "$CONFIG/niri/scripts"
 
@@ -74,6 +77,21 @@ install_niri() {
     for f in kitty.conf dank-tabs.conf dank-theme.conf; do
         link "$REPO/kitty/$f" "$CONFIG/kitty/$f"
     done
+}
+
+install_kei() {
+    # tema da Kei (ver kei/README.md); as imagens e vozes não são versionadas
+    local f
+    for f in "$REPO"/dms/plugins/kei*/*.*; do
+        link "$f" "$CONFIG/dms/${f#"$REPO/dms/"}"
+    done
+    for f in "$REPO"/kei/bin/*; do
+        link "$f" "$HOME/.local/bin/$(basename "$f")"
+    done
+    link "$REPO/kei/retire/shell.qml" "$HOME/.local/share/kei/retire/shell.qml"
+    link "$REPO/kei/kei-theme.json" "$HOME/.local/share/kei/kei-theme.json"
+    link "$REPO/kei/btop/kei.theme" "$CONFIG/btop/themes/kei.theme"
+    [[ -d "$HOME/.local/share/kei/sprites" ]] || warn "imagens da Kei não encontradas em ~/.local/share/kei (não são versionadas): ver kei/README.md"
 }
 
 install_hypr() {
@@ -132,19 +150,21 @@ install_fish() {
         link "$f" "$CONFIG/fish/completions/$(basename "$f")"
     done
     # abreviações: com o link, o que o abbrAdd/abbrRm gravar já cai no repo
-    link "$REPO/fish/conf.d/abbrs.fish" "$CONFIG/fish/conf.d/abbrs.fish"
+    for f in "$REPO"/fish/conf.d/*.fish; do
+        link "$f" "$CONFIG/fish/conf.d/$(basename "$f")"
+    done
 }
 
 install_fastfetch() {
     # fastfetch da Illya (ver fastfetch/README.md)
     msg "Instalando dependências do illyafetch"
     sudo pacman -S --needed --noconfirm fastfetch imagemagick python-pillow pacman-contrib noto-fonts-cjk
-    for f in config.jsonc illya-quotes.txt illya-moods.txt illya-updates.sh illya-pixel.py; do
+    for f in config.jsonc illya-quotes.txt illya-moods.txt illya-updates.sh illya-pixel.py kei.jsonc kei-moods.txt kei-quotes.txt; do
         [[ -f "$REPO/fastfetch/$f" ]] && link "$REPO/fastfetch/$f" "$CONFIG/fastfetch/$f"
     done
     [[ -d "$REPO/fastfetch/ideias" ]] && link "$REPO/fastfetch/ideias" "$CONFIG/fastfetch/ideias"
     # o greeting precisa ficar no config.fish (o cachyos-config.fish define o dele lá)
-    if [[ -f "$CONFIG/fish/config.fish" ]] && ! grep -q 'illyafetch' "$CONFIG/fish/config.fish"; then
+    if [[ -f "$CONFIG/fish/config.fish" ]] && ! grep -qE 'illyafetch|keifetch' "$CONFIG/fish/config.fish"; then
         printf '\n# fastfetch da Illya (sprite + frase aleatórios)\nfunction fish_greeting\n    illyafetch\nend\n' >> "$CONFIG/fish/config.fish"
         msg "fish_greeting -> illyafetch adicionado ao config.fish"
     fi
@@ -153,7 +173,7 @@ install_fastfetch() {
 
 case "$MODE" in
     pacotes) install_pacotes; msg "Feito. Agora: ./install.sh niri"; exit 0 ;;
-    niri) install_niri ;;
+    niri) install_niri; install_kei ;;
     hypr) install_hypr ;;
     *)
         warn "escolha: ./install.sh pacotes  (programas), ./install.sh niri  (setup atual)  ou  ./install.sh hypr  (legado)"

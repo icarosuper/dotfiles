@@ -6,11 +6,12 @@ CachyOS. Setup atual: **niri + DMS** (pacote `dux-shell`, antigo DankMaterialShe
 |---|---|---|
 | `pacotes/` | programas para instalar num sistema novo: `repo.txt` (CachyOS/Arch) e `aur.txt` | atual |
 | `niri/` | `config.kdl`, `scripts/` e `dms/*.kdl` (estes gerenciados pelo DMS: atalhos, monitores, cores) | atual |
-| `dms/` | `settings.json` do DMS e os plugins usados, com a versão exata (`plugins.lock.json`) | atual |
+| `dms/` | `settings.json` do DMS, os plugins usados, com a versão exata (`plugins.lock.json`), e os do tema da Kei (`plugins/`) | atual |
 | `autostart/`, `systemd/` | ZapZap e Proton VPN abrindo com a sessão (o Proton espera a bandeja do DMS) | atual |
 | `kitty/` | `kitty.conf`, cores/abas geradas pelo DMS (`dank-*.conf`) | atual |
 | `fish/` | functions, completions e abreviações (`conf.d/abbrs.fish`). Atalhos: `aliasHere`/`aliasRm`/`aliasMv`/`aliasClean`, `abbrAdd`/`abbrRm` | atual |
 | `fastfetch/` | illyafetch: greeting com sprite + fala da Illya ([README](fastfetch/README.md)) | atual |
+| `kei/` | tema da Kei (Blue Archive) no desktop inteiro: o que é cada parte ([README](kei/README.md)) | atual |
 | `hypr/` | Hyprland (configs + scripts) | legado |
 | `waybar/` | barra do Hyprland | legado |
 
@@ -71,5 +72,6 @@ mais rápidas, sem barra de título e sem canto ativo. Espaçamento e cantos vê
 - `~/.config/fish/config.fish` (só a parte do `fish_greeting` é adicionada pelo `install.sh`)
 - Atalhos pessoais do fish (repos privados, ssh, caminhos de pastas, credenciais): ficam só na máquina. Regras em [CLAUDE.md](CLAUDE.md)
 - Sprites da Illya (`~/Docs/Media/Illyasviel von Einzbern/`)
+- Imagens, animações e vozes da Kei (`~/.local/share/kei/` e `assets/` dos plugins)
 - Do DMS: login automático, wallpapers e opções dos plugins (`plugin_settings.json`), que dependem da máquina
-- Scripts em `~/.local/bin`
+- Scripts em `~/.local/bin`, menos os de `kei/bin/`
