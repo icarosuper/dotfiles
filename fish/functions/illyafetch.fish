@@ -4,6 +4,15 @@ function illyafetch --description "fastfetch com sprite e frase aleatórios da I
     set -l cfg "$HOME/.config/fastfetch"
     # caixa máxima em pixels: só reduz, sempre mantendo a proporção
     set -l box 300x420
+    # altura da pixel art, em linhas (illyafetch --imagem mostra o sprite original)
+    set -l linhas 26
+    test $LINES -lt 30; and set linhas 20
+
+    set -l pixel 1
+    if set -l i (contains -i -- --imagem $argv)
+        set pixel 0
+        set -e argv[$i]
+    end
 
     # gera/atualiza o cache de sprites redimensionados (+ tabela de tamanhos)
     set -l changed 0
@@ -41,7 +50,10 @@ function illyafetch --description "fastfetch com sprite e frase aleatórios da I
     end
 
     # sorteia o sprite (todos com a mesma chance)
-    set -l sprite (random choice $cache/*.png)
+    set -l sprites $cache/*.png
+    # a pixel art não usa os sprites 道場 (roupa de ginástica)
+    test $pixel = 1; and set sprites (string match -v -- '*道場*' $sprites)
+    set -l sprite (random choice $sprites)
     set -l name (path basename $sprite)
 
     # quanto espaço sobra pro texto: largura do terminal - (padding 2 + imagem + padding 3)
@@ -49,12 +61,46 @@ function illyafetch --description "fastfetch com sprite e frase aleatórios da I
     set -l avail (math $COLUMNS - 5)
     if test "$TERM" = xterm-kitty
         # tamanho da célula em pixels, pra converter o tamanho da imagem em colunas/linhas
-        set -l win (kitten icat --print-window-size 2>/dev/null | string split x)
-        set -l wh (awk -v n=$name '$1 == n { print $2; print $3 }' $cache/sizes.tsv)
-        if test (count $win) = 2; and test (count $wh) = 2
-            and test (math -s0 "ceil($wh[2] / ($win[2] / $LINES))") -le 30 # tabela de diacríticos tem 30 linhas
-            set -l cols (math -s0 "ceil($wh[1] / ($win[1] / $COLUMNS))")
-            set -l rows (math -s0 "ceil($wh[2] / ($win[2] / $LINES))")
+        set -l win (kitten icat --print-window-size 2>/dev/null | string match -v 0x0 | string split x)
+
+        set -l cols
+        set -l rows
+
+        # pixel art: converte cada sprite na primeira vez em cada tamanho, depois lê do cache
+        if test $pixel = 1; and test (count $win) = 2
+            # as informações ocupam até 50 colunas: a arte encolhe pra elas não quebrarem de linha
+            set -l maxcols (math "min(60, $COLUMNS - 5 - 50)")
+            set -l cw (math -s0 "$win[1] / $COLUMNS")
+            set -l ch (math -s0 "$win[2] / $LINES")
+            set -l art $cache/pixel/$linhas-$maxcols-{$cw}x$ch/$name
+            if test $maxcols -lt 16
+                set logo --logo none # janela estreita demais
+                set avail $COLUMNS
+            else
+                if not test -e $art.txt; or test $src/$name -nt $art.txt; or test $cfg/illya-pixel.py -nt $art.txt
+                    python3 $cfg/illya-pixel.py $src/$name $linhas $maxcols $cw $ch $art
+                end
+                set -l size (string split ' ' <$art.txt 2>/dev/null)
+                if test (count $size) = 2
+                    set sprite $art
+                    set cols $size[1]
+                    set rows $size[2]
+                else
+                    set pixel 0 # conversão falhou: usa a imagem original
+                end
+            end
+        end
+
+        # imagem original
+        if test $pixel = 0; and test (count $win) = 2
+            set -l wh (awk -v n=$name '$1 == n { print $2; print $3 }' $cache/sizes.tsv)
+            if test (count $wh) = 2
+                set cols (math -s0 "ceil($wh[1] / ($win[1] / $COLUMNS))")
+                set rows (math -s0 "ceil($wh[2] / ($win[2] / $LINES))")
+            end
+        end
+
+        if test -n "$rows"; and test $rows -le 30 # tabela de diacríticos tem 30 linhas
             set avail (math $COLUMNS - 5 - $cols)
 
             # imagem via "unicode placeholders" do kitty: ela fica presa ao texto,

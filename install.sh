@@ -74,8 +74,6 @@ install_niri() {
     for f in kitty.conf dank-tabs.conf dank-theme.conf; do
         link "$REPO/kitty/$f" "$CONFIG/kitty/$f"
     done
-    link "$REPO/kitty/broba" "$CONFIG/kitty/broba"
-    [[ -d "$REPO/kitty/broba/quadros" ]] || warn "quadros da Broba não versionados: rode 'python3 $REPO/kitty/broba/gerar_quadros.py' se for ativá-la no kitty.conf"
 }
 
 install_hypr() {
@@ -140,8 +138,8 @@ install_fish() {
 install_fastfetch() {
     # fastfetch da Illya (ver fastfetch/README.md)
     msg "Instalando dependências do illyafetch"
-    sudo pacman -S --needed --noconfirm fastfetch imagemagick pacman-contrib noto-fonts-cjk
-    for f in config.jsonc illya-quotes.txt illya-moods.txt illya-updates.sh; do
+    sudo pacman -S --needed --noconfirm fastfetch imagemagick python-pillow pacman-contrib noto-fonts-cjk
+    for f in config.jsonc illya-quotes.txt illya-moods.txt illya-updates.sh illya-pixel.py; do
         [[ -f "$REPO/fastfetch/$f" ]] && link "$REPO/fastfetch/$f" "$CONFIG/fastfetch/$f"
     done
     [[ -d "$REPO/fastfetch/ideias" ]] && link "$REPO/fastfetch/ideias" "$CONFIG/fastfetch/ideias"

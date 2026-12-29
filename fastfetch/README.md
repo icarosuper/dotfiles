@@ -1,6 +1,6 @@
 # illyafetch — fastfetch da Illya
 
-Greeting do fish com um sprite aleatório da Illya (Fate/stay night), uma fala dela
+Greeting do fish com um sprite aleatório da Illya (Fate/stay night) em pixel art, uma fala dela
 combinando com a expressão do sprite, e só as informações que importam.
 
 ```
@@ -27,6 +27,7 @@ combinando com a expressão do sprite, e só as informações que importam.
 | `fastfetch/illya-quotes.txt` | `~/.config/fastfetch/` | 44 falas: `humor\|japonês\|tradução` |
 | `fastfetch/illya-moods.txt` | `~/.config/fastfetch/` | humor de cada sprite (`fofa` / `sinistra` / `melancolica`) |
 | `fastfetch/illya-updates.sh` | `~/.config/fastfetch/` | conta updates pendentes (repo + AUR) em segundo plano |
+| `fastfetch/illya-pixel.py` | `~/.config/fastfetch/` | converte um sprite em pixel art |
 | `fish/functions/illyafetch.fish` | `~/.config/fish/functions/` | sorteia sprite/frase, desenha a imagem e chama o fastfetch |
 | `fastfetch/ideias/` | — | protótipos de ideias não implementadas (ver abaixo) |
 
@@ -42,7 +43,7 @@ end
 
 ## Dependências
 
-- `fastfetch`, `kitty` (a imagem só funciona no kitty), `imagemagick` (`magick`)
+- `fastfetch`, `kitty` (a imagem só funciona no kitty), `imagemagick` (`magick`), `python-pillow` (pixel art)
 - `pacman-contrib` (`checkupdates`) e `yay` (AUR) pra contagem de updates
 - Nerd Font (ícones) e `noto-fonts-cjk` (japonês)
 - **Os sprites não estão no repo** (são do jogo, ~23 MB): ficam em
@@ -54,6 +55,11 @@ end
 - **Sprites:** na primeira execução, cópias reduzidas vão para `~/.cache/illyafetch/`
   (caixa máx. 300×420 px, `-resize "300x420>"`: só reduz e sempre mantém a proporção).
   Também gera `sizes.tsv` com o tamanho de cada um. Os originais não são tocados.
+- **Pixel art:** o `illya-pixel.py` redesenha o sprite com quadradinhos de 4,5 px, todas as cores e até
+  26 linhas (20 em janelas com menos de 30). O texto ocupa até 50 colunas, então o sprite encolhe em
+  janelas estreitas, com quadradinhos de até 3,5 px pra não perder o rosto. Cada sprite é convertido na
+  primeira vez em cada tamanho e fica em `~/.cache/illyafetch/pixel/`. Os sprites `道場` ficam de fora.
+  `illyafetch --imagem` mostra o sprite original.
 - **Sorteio:** primeiro o sprite (todos com a mesma chance), depois uma frase do **mesmo humor**
   do sprite (`illya-moods.txt`). Assim nenhum sprite fica raro; o efeito colateral é que as
   frases fofas saem um pouco mais (35 sprites fofos × 14 frases, contra 24×16 e 23×14).
@@ -90,6 +96,9 @@ end
   que a real → virou cálculo dinâmico + quebra da tradução.
 - **Imagem sumia depois do superfile:** o `spf` apaga *todas* as imagens do kitty ao sair
   (não só a do preview dele). Imagens normais somem; com *Unicode placeholders* sobrevivem.
+- **Pixel art:** a primeira tentativa foi em texto (octantes, 2×4 pontos por caractere), mas o limite de
+  2 cores por caractere borrava o rosto → virou imagem. Entre 3, 4, 4,5 e 5 px, 4,5 foi o meio-termo
+  entre parecer pixel art e dar pra ler a expressão.
 
 ## Ideias não implementadas
 

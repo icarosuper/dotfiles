@@ -1,5 +1,3 @@
-kitty/broba/quadros/
-
 # Atalhos pessoais que NÃO vão pro repo (público). Motivos em CLAUDE.md.
 # Se copiar ~/.config/fish/functions inteiro pra cá, estes ficam de fora sozinhos.
 # (atalhos de repos privados ficam em .git/info/exclude, que não é publicado)

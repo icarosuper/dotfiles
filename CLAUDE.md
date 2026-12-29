@@ -36,4 +36,4 @@ Regras práticas:
 - `dms/settings.json` é cópia de `~/.config/dms/settings.json`. Ao sincronizar: `jq 'del(.greeterAutoLogin)'` e conferir se não há localização (clima).
 - Programa novo que deva existir num sistema do zero: adicionar em `pacotes/repo.txt` ou `pacotes/aur.txt`.
 - Não versionar alias que abra agente de IA sem pedir permissão.
-- Sprites da Illya e quadros da Broba não entram no repo (ver `fastfetch/README.md` e `README.md`).
+- Sprites da Illya não entram no repo (ver `fastfetch/README.md`).
